@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Движение с касанием углов</title>
+  <style>
+    
+<div id="container">
+    <div id="square"></div>
+  </div>
+  <script src="script.js"></script>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+    .container {
+      width: 400px;
+      height: 400px;
+      background-color: #ddd;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #fb8006;
+    }
+    .moving-box {
+      width: 50px;
+      height: 50px;
+      background-color: rgb(116, 19, 19);
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="moving-box" id="box"></div>
+  </div>
+
+  <script>
+    const box = document.getElementById('box');
+    const container = document.querySelector('.container');
+
+    const W = container.clientWidth;
+    const H = container.clientHeight;
+    const S = 50; // размер квадрата
+
+    
+    const points = [
+      { x: 0, y: 0 },           
+      { x: W - S, y: 0 },       
+      { x: 0, y: H - S },       
+      { x: W - S, y: H - S }
+    ];
+
+
+
+    
+    const moves = [
+      { from: 0, to: 1, dx: 1, dy: 0 },   
+      { from: 1, to: 2, dx: -1, dy: 1 },  
+      { from: 2, to: 3, dx: 1, dy: 0 },
+      { from: 3, to: 0, dx: -1, dy: -1 }  
+    ];
+
+    let state = 0;
+    let pos = { x: points[0].x, y: points[0].y };
+    const speed = 3;р
+
+    function animate() {
+      const move = moves[state];
+      const from = points[move.from];
+      const to = points[move.to];    
+
+      
+      let vx = move.dx;
+      let vy = move.dy;
+
+      if (vx !== 0 && vy !== 0) {
+        const length = Math.sqrt(vx * vx + vy * vy);
+        vx = (vx / length) * speed;
+        vy = (vy / length) * speed;
+      } else {
+        vx = vx * speed;
+        vy = vy * speed;
+      }
+
+      pos.x += vx;
+      pos.y += vy;
+
+      
+const reachedX = (vx > 0) ? (pos.x >= to.x) : (pos.x <= to.x);
+      const reachedY = (vy > 0) ? (pos.y >= to.y) : (pos.y <= to.y);
+
+      if ((vx === 0 || reachedX) && (vy === 0 || reachedY)) {
+        pos.x = to.x;
+        pos.y = to.y;
+        state = (state + 1) % moves.length;
+      }
+
+      box.style.left = pos.x + 'px';
+      box.style.top = pos.y + 'px';
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

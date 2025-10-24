@@ -1,0 +1,23 @@
+.container{
+width: 1000px;
+height: 800px;
+margin: 0 auto;
+border: 3px solid black;
+display: flex;
+/* justify-content : space-around; */
+/* justify-content: space-evenly; */
+/* justify-content: end; 
+/* align-items: start; 
+flex-direction: column 
+justify-content: space-around;
+ gap: 20px; */
+ disp
+}
+.box{
+width: 100px;
+height: 100px;
+border: 3px solid rebeccapurple;
+background-color: blue;
+}
+
+                               

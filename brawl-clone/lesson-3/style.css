@@ -1,0 +1,41 @@
+.box1{
+width: 200px;
+height: 300px;
+border: 5px seagreen;
+
+margin: 0 auto;
+}
+.box2{
+width: 300px;
+height: 300px;
+border: 2px darkviolet;
+border-image-repeat: 10px ;
+margin-top: 400px;
+}
+.box3{
+ width: 300px;
+height: 300px;
+border: 8px dotted grey;
+padding-left: 50px;
+margin-left: 50px;
+}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+.box4{
+width: 200px;
+height: 200px;
+border: 5px outset darkblue;
+border-radius: 50px;
+padding-bottom: 50px;
+margin-right: 100px;
+}
+.box5 {
+    width: 200px;
+    height: 200px;
+    border: 5px inset blueviolet;
+    padding-bottom: 50px;
+    margin-bottom: 200px;
+}
+.item1{
+width: 300px;
+height: 250px;
+border: 5px solid red ;
+}

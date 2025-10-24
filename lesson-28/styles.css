@@ -1,0 +1,36 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 4px 8px black; 
+    border-radius: 8px;
+}
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20 auto;
+}
+button {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 4px;
+}
+#counter{
+    font-size: 32px;
+    color: black;
+    font-weight: 700;
+    margin: 0 20px;
+}
+.buttons{
+    margin-top: 15px;
+}

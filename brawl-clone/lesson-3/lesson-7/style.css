@@ -1,0 +1,40 @@
+.box{
+width: 100px;
+height: 100px;
+background-color: red;
+border-radius: 50px;
+
+position: relative;
+left: 0;
+
+/* animation-name: circle; */
+/* animation-duration: 3s; */
+/* animation-duration: 3s; */
+animation: circle 3s linear infinite alternate;
+}
+
+@keyframes circle {
+0% {
+    left: 0;
+}
+30% {
+    background-color: aqua;
+}
+50% {
+    border: radius 20px; ;
+}
+75%{
+background-color: blue;
+}
+100%{
+    left: 500px;
+}
+
+}
+
+
+
+
+
+
+
